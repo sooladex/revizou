@@ -1,0 +1,10 @@
+:root{--bg:#F1F5EE;--ink:#18233A;--muted:#566476;--line:#D3DDD0;--teal:#167F70}
+@media (prefers-color-scheme:dark){:root{--bg:#121925;--ink:#EDF1E9;--muted:#9BA7B7;--line:#2D394C;--teal:#4CC6B2;color-scheme:dark}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "Atkinson Hyperlegible",system-ui,sans-serif;padding:0 max(16px,env(safe-area-inset-left,0px))}
+main{max-width:70ch;margin:0 auto;padding:40px 0 60px}
+a{color:var(--teal);font-weight:700}
+h1,h2{font-family:"Bricolage Grotesque",system-ui,sans-serif;line-height:1.15;text-wrap:balance}
+h1{font-size:2.2rem;margin:18px 0 6px}
+h2{font-size:1.25rem;margin:30px 0 8px}
+.meta{color:var(--muted);font-size:.9rem}
+.back{display:inline-block;margin-bottom:6px}
