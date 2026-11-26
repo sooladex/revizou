@@ -459,7 +459,7 @@ function updateTabs(){
     t.querySelector(".lock")?.remove(); t.querySelector(".dot")?.remove();
     if (locked) t.insertAdjacentHTML("beforeend", `<svg class="lock" viewBox="0 0 16 16" aria-label="verrouillé"><rect x="3" y="7" width="10" height="7" rx="2" fill="currentColor"/><path d="M5 7V5a3 3 0 016 0v2" stroke="currentColor" stroke-width="1.8" fill="none"/></svg>`);
     else if (status[part] === "loading" || status[part] === "streaming") t.insertAdjacentHTML("beforeend", `<span class="dot" aria-label="en cours"></span>`);
-  });
+  });  document.dispatchEvent(new CustomEvent("revizou:update"));
 }
 function selectTab(name){
   activeTab = name;
@@ -607,6 +607,7 @@ function tick(){
 setPlan(plan, false);
 updateCount();
 setBusy(false);
-window.Revizou = { setPlan, getPlan: () => plan, toast, burst, zouMood, store, health };
+window.Revizou = { setPlan, getPlan: () => plan, getResults: () => results, getStatus: () => ({ ...status }), isExample: () => isExample, toast, burst, zouMood, store, health };
 const payScript = document.createElement("script"); payScript.src = "/pay.js"; document.body.appendChild(payScript);
+const exportScript = document.createElement("script"); exportScript.src = "/export.js"; document.body.appendChild(exportScript);
 })();
